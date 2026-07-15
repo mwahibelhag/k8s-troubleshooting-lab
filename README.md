@@ -190,3 +190,21 @@ Edit Live Resources: kubectl edit svc my-web-service -n dev-space
 
 Check Network Routing: kubectl get ep -n dev-space (to ensure endpoints are updated).
 
+
+---
+
+## 💾 Lab 2: Kubernetes Storage Persistence (تخزين واستمرارية البيانات)
+
+This part of the lab demonstrates how Kubernetes decouples storage from the application lifecycle, ensuring data is not lost when Pods crash or are deleted.
+
+هذا الجزء من المختبر يوضح كيفية فصل التخزين عن دورة حياة التطبيق، وضمان عدم ضياع البيانات عند تعطل الكبسولات أو حذفها.
+
+### ⚙️ How it Works (طريقة العمل الفنية)
+1. Created a **PersistentVolumeClaim (PVC)** requesting `1Gi` of storage.
+2. Mounted the storage to a **Pod** at the directory `/usr/share/nginx/html`.
+3. Tested writing data inside the Pod, deleted the Pod, recreated it, and verified that the data persisted.
+
+### 💻 Storage Yaml Files (ملفات التخزين)
+* `pvc.yaml`: Defines the storage size and access modes.
+* `pod-with-storage.yaml`: Deploys the application and mounts the PVC volume.
+
